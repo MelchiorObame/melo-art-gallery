@@ -223,6 +223,18 @@ function BeforeAfterSection() {
           className="relative overflow-hidden select-none bg-bg-soft"
           onClick={(e) => move(e.clientX)}
         >
+          {/* Curseur clavier (la poignée ci-dessous reste pour la souris et le tactile) */}
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={Math.round(pct)}
+            onChange={(e) => setPct(Number(e.target.value))}
+            onClick={(e) => e.stopPropagation()}
+            aria-label="Comparer la photo de référence et le dessin final"
+            className="sr-only peer"
+          />
+
           {/* Before */}
           <Placeholder label="avant" description="photo de référence — avant" aspectRatio="16/10" />
 
@@ -236,7 +248,7 @@ function BeforeAfterSection() {
 
           {/* Handle */}
           <div
-            className="absolute top-0 bottom-0 flex items-center justify-center"
+            className="absolute top-0 bottom-0 flex items-center justify-center peer-focus-visible:[&>div]:outline peer-focus-visible:[&>div]:outline-2 peer-focus-visible:[&>div]:outline-fg"
             style={{ left: `${pct}%`, transform: 'translateX(-50%)', width: 2, background: 'var(--bg)' }}
             onMouseDown={() => { dragging.current = true }}
             onTouchStart={() => { dragging.current = true }}

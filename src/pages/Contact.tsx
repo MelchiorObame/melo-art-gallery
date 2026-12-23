@@ -183,7 +183,7 @@ export default function Contact() {
   )
 }
 
-const fieldCls = 'w-full bg-transparent border-0 border-b border-line py-3 text-[15px] text-fg placeholder:text-fg-mute outline-none focus:border-fg transition-colors duration-300 appearance-none rounded-none font-[inherit]'
+const fieldCls = 'w-full bg-transparent border-0 border-b border-line py-3 text-[15px] text-fg placeholder:text-fg-mute focus:border-fg transition-colors duration-300 appearance-none rounded-none font-[inherit]'
 
 function FormField({
   label,
