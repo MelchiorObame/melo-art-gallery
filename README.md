@@ -16,7 +16,7 @@ Site vitrine artistique pour présenter les oeuvres, le processus de création, 
 
 ## Prérequis
 
-- Node.js 18+ (recommandé: Node.js 20 LTS)
+- Node.js 20.19+ (requis par ESLint 10)
 - npm (ou pnpm / yarn)
 
 ## Installation
@@ -53,10 +53,9 @@ npm run preview
 npm run lint
 ```
 
-## À propos du lint
+## Lint
 
-Le script lint n'est pas encore configuré dans ce projet.
-La commande ci-dessus est fournie pour la suite, mais elle ne fonctionnera qu'après l'ajout d'ESLint et d'un script lint dans package.json.
+`npm run lint` exécute ESLint (configuration : `eslint.config.js`). La CI lance le lint puis le build à chaque pull request vers `main`.
 
 ## Build production
 
