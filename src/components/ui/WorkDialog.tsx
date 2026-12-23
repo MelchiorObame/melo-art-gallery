@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -28,6 +29,8 @@ export default function WorkDialog({
 }: WorkDialogProps) {
   const hasNavigation = Boolean(onPrev && onNext)
   const isSold = work.status === 'Vendu'
+  // Sans Dialog.Trigger, Radix ne sait pas où rendre le focus à la fermeture
+  const [opener] = useState(() => document.activeElement as HTMLElement | null)
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -47,7 +50,14 @@ export default function WorkDialog({
           </Dialog.Overlay>
 
           {/* Panel */}
-          <Dialog.Content asChild>
+          <Dialog.Content
+            asChild
+            aria-describedby={undefined}
+            onCloseAutoFocus={(e) => {
+              e.preventDefault()
+              opener?.focus()
+            }}
+          >
             <motion.div
               className="fixed inset-0 z-[101] flex items-center justify-center p-6"
               initial={{ opacity: 0, scale: 0.96 }}
@@ -149,7 +159,7 @@ export default function WorkDialog({
                 </div>
 
                 {/* Close */}
-                <Dialog.Close className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center border border-line bg-bg hover:bg-bg-soft transition-colors">
+                <Dialog.Close aria-label="Fermer" className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center border border-line bg-bg hover:bg-bg-soft transition-colors">
                   <FiX size={16} />
                 </Dialog.Close>
               </div>

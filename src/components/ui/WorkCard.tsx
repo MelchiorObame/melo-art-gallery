@@ -18,9 +18,17 @@ interface WorkCardProps {
 export default function WorkCard({ work, onClick, className }: WorkCardProps) {
   return (
     <article
-      className={cn('group relative cursor-pointer', className)}
-      onClick={onClick}
+      className={cn('group relative', className)}
     >
+      {/* Bouton superposé : carte cliquable et accessible au clavier */}
+      {onClick && (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={`Voir « ${work.title} », ${work.year}, ${work.status}`}
+          className="absolute inset-0 z-10 w-full cursor-pointer"
+        />
+      )}
       {/* Image frame with zoom hover */}
       <div className="relative overflow-hidden">
         <div className="transition-transform duration-[1600ms] ease-art group-hover:scale-[1.04]">
