@@ -101,7 +101,7 @@ export default function Placeholder({
       {/* Image */}
       <img
         src={displaySrc}
-        alt={description ? `Illustration ${description}` : 'Illustration portrait'}
+        alt={description ? `Illustration ${description.replace(/\n/g, ', ')}` : 'Illustration portrait'}
         className="absolute inset-0 w-full h-full object-cover"
         loading={loading}
         decoding="async"
@@ -113,7 +113,7 @@ export default function Placeholder({
 
       {/* Center description */}
       {description && (
-        <div className="absolute inset-0 flex items-center justify-center font-display font-light italic text-paper text-[clamp(14px,1.4vw,18px)] text-center leading-relaxed px-5">
+        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-display font-light italic text-paper text-[clamp(14px,1.4vw,18px)] text-center leading-relaxed px-5">
           {description}
         </div>
       )}

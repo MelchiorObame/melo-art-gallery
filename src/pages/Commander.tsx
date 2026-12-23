@@ -326,7 +326,7 @@ export default function Commander() {
                     </span>
                     <label
                       htmlFor="photo-upload"
-                      className="group flex flex-col items-center justify-center gap-3 border border-dashed border-line py-10 px-6 cursor-pointer hover:border-fg hover:bg-bg-soft transition-all duration-300 text-center"
+                      className="group flex flex-col items-center justify-center gap-3 border border-dashed border-line py-10 px-6 cursor-pointer hover:border-fg hover:bg-bg-soft transition-all duration-300 text-center has-[+input:focus-visible]:border-fg has-[+input:focus-visible]:outline has-[+input:focus-visible]:outline-2 has-[+input:focus-visible]:outline-fg"
                     >
                       {photoName ? (
                         <>
@@ -376,7 +376,7 @@ export default function Commander() {
 }
 
 /* ---- Helpers ---- */
-const fieldCls = 'w-full bg-transparent border-0 border-b border-line py-3 text-[15px] text-fg placeholder:text-fg-mute outline-none focus:border-fg transition-colors duration-300 appearance-none rounded-none font-[inherit]'
+const fieldCls = 'w-full bg-transparent border-0 border-b border-line py-3 text-[15px] text-fg placeholder:text-fg-mute focus:border-fg transition-colors duration-300 appearance-none rounded-none font-[inherit]'
 
 function FormField({
   label,

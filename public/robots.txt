@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://melo-art-gallery.vercel.app/sitemap.xml

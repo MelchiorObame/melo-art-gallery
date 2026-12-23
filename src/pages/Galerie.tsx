@@ -27,6 +27,9 @@ const TECH_FILTERS: { value: FilterTech; label: string }[] = [
   { value: 'pastel',   label: 'Pastel'   },
 ]
 
+// minuscules sans accents, pour que « etude » trouve « Étude »
+const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+
 const DETAILS = [
   { label: 'Le regard',    sub: '001' },
   { label: 'La peau',      sub: '002' },
@@ -37,14 +40,19 @@ const DETAILS = [
 export default function Galerie() {
   const [cat,  setCat ] = useState<FilterCat>('all')
   const [tech, setTech] = useState<FilterTech>('all')
+  const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   const filtered = useMemo(
-    () => WORKS.filter(
-      (w) => (cat  === 'all' || w.category  === cat)
-           && (tech === 'all' || w.technique === tech),
-    ),
-    [cat, tech],
+    () => {
+      const q = normalize(query.trim())
+      return WORKS.filter(
+        (w) => (cat  === 'all' || w.category  === cat)
+             && (tech === 'all' || w.technique === tech)
+             && normalize(`${w.title} ${w.technique} ${w.year}`).includes(q),
+      )
+    },
+    [cat, tech, query],
   )
 
   const activeWork = activeIndex !== null ? filtered[activeIndex] : null
@@ -101,6 +109,16 @@ export default function Galerie() {
         style={{ padding: '0 var(--pad-x) 40px', paddingTop: '32px' }}
         aria-label="Filtres"
       >
+        <label className="flex gap-4 items-center basis-full">
+          <span className="font-mono text-[10px] tracking-eyebrow uppercase text-fg-soft">Recherche</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Titre, technique, année…"
+            className="w-full max-w-[360px] bg-transparent border-0 border-b border-line py-2 text-[15px] text-fg placeholder:text-fg-mute focus:border-fg transition-colors duration-300 rounded-none"
+          />
+        </label>
         <FilterGroup
           label="Catégorie"
           filters={CAT_FILTERS}
@@ -117,6 +135,7 @@ export default function Galerie() {
 
       {/* Gallery */}
       <section style={{ padding: 'clamp(40px,5vw,80px) var(--pad-x) clamp(80px,12vw,160px)' }}>
+        <p role="status" className="sr-only">{filtered.length} œuvre(s) affichée(s)</p>
         {filtered.length === 0 ? (
           <p className="text-center py-[120px] font-mono text-[11px] tracking-kicker uppercase text-fg-soft">
             Aucune œuvre ne correspond à ces filtres.
@@ -226,12 +245,14 @@ function FilterGroup<T extends string>({
   onSelect: (v: T) => void
 }) {
   return (
-    <div className="flex gap-4 items-center flex-wrap">
+    <div role="group" aria-label={label} className="flex gap-4 items-center flex-wrap">
       <span className="font-mono text-[10px] tracking-eyebrow uppercase text-fg-soft">{label}</span>
       <div className="flex gap-2 flex-wrap">
         {filters.map(({ value, label: lbl }) => (
           <button
             key={value}
+            type="button"
+            aria-pressed={active === value}
             onClick={() => onSelect(value)}
             className={`font-mono text-[10px] tracking-wide uppercase px-3.5 py-2 border transition-all duration-300 ${
               active === value

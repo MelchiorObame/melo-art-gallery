@@ -50,7 +50,7 @@ export default function Nav() {
                 `relative py-1 text-fg transition-opacity duration-300 hover:opacity-100 ${
                   isActive
                     ? 'opacity-100 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:bg-fg'
-                    : 'opacity-50'
+                    : 'opacity-60'
                 }`
               }
             >
